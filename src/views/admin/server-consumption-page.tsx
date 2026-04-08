@@ -14,7 +14,6 @@ import {
   CheckCircle2,
   X,
   Info,
-  MoreVertical,
   Calendar as CalendarIcon
 } from 'lucide-react'
 import {
@@ -144,7 +143,7 @@ export function ServerConsumptionPage() {
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-100 text-sm">
-            {instances.map((inst, idx) => (
+            {instances.map((inst) => (
               <tr key={inst.id} className={`${inst.selected ? 'bg-blue-50/40' : 'hover:bg-gray-50 transition-colors'}`}>
                 <td className="px-4 py-3">
                   <div className={`w-4 h-4 border rounded flex items-center justify-center shadow-sm ${inst.selected ? 'border-blue-500 bg-blue-500' : 'border-gray-300 bg-white'}`}>

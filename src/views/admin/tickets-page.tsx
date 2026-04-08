@@ -9,10 +9,8 @@ import {
   Filter, 
   MoreVertical, 
   Clock, 
-  Send, 
   Paperclip,
   CheckCircle2,
-  AlertOctagon,
   Bot,
   User,
   ShieldAlert,
@@ -26,7 +24,6 @@ import {
   Trash2,
   FileDown,
   StickyNote,
-  CornerUpLeft,
   ChevronDown,
   Copy
 } from 'lucide-react'
@@ -290,10 +287,10 @@ export function TicketsPage() {
                           <span className="text-[10px] text-gray-400">{new Date(t.createdAtISO).toLocaleDateString()}</span>
                         </div>
                       </TableCell>
-                      <TableCell><Badge variant="outline" className="shadow-sm font-medium">{t.category}</Badge></TableCell>
+                      <TableCell><Badge variant="secondary" className="shadow-sm font-medium">{t.category}</Badge></TableCell>
                       <TableCell className={`text-sm ${priorityColor(t.priority)}`}>{t.priority}</TableCell>
                       <TableCell>
-                        <Badge variant="outline" className={`border shadow-sm font-semibold ${statusPattern(t.status)}`}>
+                        <Badge variant="secondary" className={`border shadow-sm font-semibold ${statusPattern(t.status)}`}>
                           {t.status}
                         </Badge>
                       </TableCell>
@@ -407,7 +404,6 @@ export function TicketsPage() {
   // --- Detail View ---
   if (!activeTicket) return null
 
-  const activeComments = comments.filter(c => c.ticketId === activeTicket.id).sort((a,b) => new Date(a.createdAtISO).getTime() - new Date(b.createdAtISO).getTime())
   
   return (
     <div className="space-y-4 max-w-[1600px] mx-auto animate-in slide-in-from-right-8 duration-300 relative h-[calc(100vh-6rem)] flex flex-col">
@@ -419,7 +415,7 @@ export function TicketsPage() {
           <div className="h-5 w-px bg-gray-200" />
           <div className="flex items-center gap-2">
             <span className="text-sm font-bold text-gray-900">{activeTicket.id}</span>
-            <Badge variant="outline" className={`shadow-sm font-semibold text-[10px] uppercase h-5 px-1.5 ${statusPattern(activeTicket.status)}`}>
+            <Badge variant="secondary" className={`shadow-sm font-semibold text-[10px] uppercase h-5 px-1.5 ${statusPattern(activeTicket.status)}`}>
               {activeTicket.status}
             </Badge>
           </div>
@@ -577,7 +573,7 @@ export function TicketsPage() {
                     {activeTicket.assignedTo ? (
                       <p className="font-medium text-indigo-600 hover:underline cursor-pointer">{activeTicket.assignedTo}</p>
                     ) : (
-                      <Button variant="link" className="p-0 h-auto text-blue-600 font-semibold" onClick={() => handleStatusChange('Assigned')}>Assign to me</Button>
+                      <Button variant="ghost" className="p-0 h-auto text-blue-600 font-semibold hover:bg-transparent hover:underline" onClick={() => handleStatusChange('Assigned')}>Assign to me</Button>
                     )}
                  </div>
                  <div>
@@ -610,10 +606,10 @@ export function TicketsPage() {
                   <p className="text-xs text-indigo-400 font-semibold uppercase tracking-wider mb-1.5">Suggested Replies</p>
                   <div className="flex flex-col gap-1.5">
                     <button className="text-left text-[13px] bg-white border border-indigo-100 p-2 rounded-lg shadow-sm text-gray-700 hover:border-indigo-300 hover:bg-indigo-50/50 transition-colors" onClick={() => setReplyText("I understand this is frustrating. I'm investigating the webhook error right now.")}>
-                      "I understand this is frustrating. I'm investigating..."
+                      &quot;I understand this is frustrating. I&apos;m investigating...&quot;
                     </button>
                      <button className="text-left text-[13px] bg-white border border-indigo-100 p-2 rounded-lg shadow-sm text-gray-700 hover:border-indigo-300 hover:bg-indigo-50/50 transition-colors" onClick={() => setReplyText("Could you provide the exact timestamp of the failed request? That would help us trace it.")}>
-                      "Could you provide the exact timestamp..."
+                      &quot;Could you provide the exact timestamp...&quot;
                     </button>
                   </div>
                </div>
@@ -647,6 +643,24 @@ export function TicketsPage() {
                 </div>
               </div>
 
+              {/* Dynamic Comments/Audit Trail */}
+              {comments.filter(c => c.ticketId === activeTicket.id).map(comment => (
+                <div key={comment.id} className="relative flex items-center gap-6 group">
+                   <div className="absolute left-0 w-10 flex justify-center">
+                    <div className="h-10 w-10 rounded-full border-4 border-white bg-gray-50 flex items-center justify-center shadow-sm z-10 group-hover:scale-110 transition-transform">
+                      <MessageSquare className="h-4 w-4 text-gray-400" />
+                    </div>
+                  </div>
+                  <div className="ml-14 flex-1 bg-gray-50/30 p-4 rounded-xl border border-gray-100 shadow-sm">
+                    <div className="flex items-center justify-between mb-1">
+                      <p className="text-sm font-bold text-gray-700">{comment.sender === 'agent' ? 'Internal Update' : 'Interaction'}</p>
+                      <time className="text-[10px] uppercase font-bold text-gray-400 tracking-wider font-mono">{new Date(comment.createdAtISO).toLocaleString()}</time>
+                    </div>
+                    <p className="text-sm text-gray-600">{comment.message}</p>
+                  </div>
+                </div>
+              ))}
+
               {/* Timeline Item: Auto-Assignment */}
               <div className="relative flex items-center gap-6 group">
                  <div className="absolute left-0 w-10 flex justify-center">
@@ -676,7 +690,7 @@ export function TicketsPage() {
                       <p className="text-sm font-bold text-green-900">Status Change Verified</p>
                       <time className="text-[10px] uppercase font-bold text-green-300 tracking-wider font-mono">Current</time>
                     </div>
-                    <p className="text-sm text-green-700">Audit trail confirms status transition to: <Badge variant="outline" className={`scale-75 origin-left ${statusPattern(activeTicket.status)}`}>{activeTicket.status}</Badge></p>
+                    <p className="text-sm text-green-700">Audit trail confirms status transition to: <Badge variant="secondary" className={`scale-75 origin-left ${statusPattern(activeTicket.status)}`}>{activeTicket.status}</Badge></p>
                   </div>
                 </div>
               )}

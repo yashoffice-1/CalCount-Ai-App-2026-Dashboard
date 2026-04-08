@@ -14,7 +14,7 @@ import {
 } from 'lucide-react'
 
 import { PageHeading } from '@/components/common/page-heading'
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -242,7 +242,7 @@ export function RoleManagementPage() {
                       </TableCell>
                       <TableCell className="text-sm text-gray-500">{role.description}</TableCell>
                       <TableCell className="text-center">
-                        <Badge variant="outline" className="bg-indigo-50 border-indigo-200 text-indigo-700 font-bold">{permsCount} / 16</Badge>
+                        <Badge variant="secondary" className="bg-indigo-50 border-indigo-200 text-indigo-700 font-bold">{permsCount} / 16</Badge>
                       </TableCell>
                       <TableCell className="text-center font-medium text-gray-700">
                         <div className="flex items-center justify-center gap-1.5"><Users className="h-4 w-4 text-gray-400" /> {role.usersAssigned}</div>
@@ -350,10 +350,10 @@ export function RoleManagementPage() {
                   <TableHeader className="bg-gray-50">
                     <TableRow>
                       <TableHead className="font-bold text-gray-900 w-[160px]">Module</TableHead>
-                      <TableHead className="text-center font-semibold text-gray-600"><Badge variant="outline" className="bg-white">View</Badge></TableHead>
-                      <TableHead className="text-center font-semibold text-gray-600"><Badge variant="outline" className="bg-white">Create</Badge></TableHead>
-                      <TableHead className="text-center font-semibold text-gray-600"><Badge variant="outline" className="bg-white">Edit</Badge></TableHead>
-                      <TableHead className="text-center font-semibold text-gray-600"><Badge variant="outline" className="bg-white">Delete</Badge></TableHead>
+                      <TableHead className="text-center font-semibold text-gray-600"><Badge variant="secondary" className="bg-white">View</Badge></TableHead>
+                      <TableHead className="text-center font-semibold text-gray-600"><Badge variant="secondary" className="bg-white">Create</Badge></TableHead>
+                      <TableHead className="text-center font-semibold text-gray-600"><Badge variant="secondary" className="bg-white">Edit</Badge></TableHead>
+                      <TableHead className="text-center font-semibold text-gray-600"><Badge variant="secondary" className="bg-white">Delete</Badge></TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>

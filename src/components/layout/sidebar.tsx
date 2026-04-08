@@ -2,6 +2,7 @@
 
 import * as React from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import {
   CircleDollarSign,
@@ -63,9 +64,11 @@ export function Sidebar({
       <div className="px-3 mb-6 pt-2">
         <Link href="/" className="flex items-center gap-3">
           <div className="h-10 w-10 shrink-0 overflow-hidden rounded-xl border border-[hsl(var(--border))] shadow-soft">
-            <img 
+            <Image 
               src="/brand-logo.jpg" 
               alt="CalCount Logo" 
+              width={40}
+              height={40}
               className="h-full w-full object-cover"
             />
           </div>

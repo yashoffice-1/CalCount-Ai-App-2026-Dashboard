@@ -799,6 +799,7 @@ export const auditLogs: AuditRow[] = Array.from({ length: 14 }).map((_, idx) => 
     actor,
     action,
     resource,
+    detail: details[idx % details.length],
   }
 })
 

@@ -2,13 +2,13 @@
 
 import * as React from 'react'
 import { Calendar as CalendarIcon, X, RefreshCw, ChevronLeft, ChevronRight, ChevronsRight, Waves, AtSign } from 'lucide-react'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card, CardContent } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 
-import { monitorCards, monitorStats, activityLogs, type ActivityLogRow, type ApiMonitorCard } from '@/data/dummies'
+import { monitorCards, monitorStats, activityLogs, type ApiMonitorCard } from '@/data/dummies'
 
 export function ApiViewPage() {
   const [selectedCard, setSelectedCard] = React.useState<ApiMonitorCard | null>(null)
@@ -41,7 +41,7 @@ export function ApiViewPage() {
             </button>
           </div>
           <div className="flex items-center gap-3">
-            <Badge variant="outline" className="text-emerald-500 bg-emerald-50/50 border-emerald-200 gap-1.5 px-3 py-1 font-medium shadow-sm">
+            <Badge variant="success" className="text-emerald-500 bg-emerald-50/50 border-emerald-200 gap-1.5 px-3 py-1 font-medium shadow-sm">
               <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
               LIVE
             </Badge>

@@ -97,7 +97,7 @@ const initialUsers: AuthUser[] = [
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const router = useRouter()
-  const [users, setUsers] = React.useState<AuthUser[]>(() => initialUsers)
+  const [users, setUsers] = React.useState<AuthUser[]>(initialUsers)
   const [sessionUserId, setSessionUserId] = React.useState<string | null>(null)
   const [viewMode, setViewMode] = React.useState<TopRole>('admin')
 
@@ -134,7 +134,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   )
 
   const loginByEmail = React.useCallback(
-    (email: string, password?: string) => {
+    (email: string) => {
       const found = users.find((u) => u.email.toLowerCase() === email.toLowerCase())
       if (!found) return
       setSessionUserId(found.id)

@@ -4,10 +4,6 @@ import * as React from 'react'
 import { toast } from 'sonner'
 import {
   Search,
-  Bookmark,
-  BookmarkCheck,
-  ChevronDown,
-  MoreHorizontal,
   CheckCircle2,
   AlertTriangle,
   XCircle,
@@ -15,17 +11,13 @@ import {
   Users,
   BarChart3,
   Clock,
-  Tag,
   ExternalLink,
   Copy,
   Star,
-  Filter,
   ArrowUpDown,
   Layers,
   Globe,
   Terminal,
-  Plus,
-  ArrowRight,
   Sparkles,
 } from 'lucide-react'
 
@@ -34,7 +26,6 @@ import { Button } from '@/components/ui/button'
 import {
   Dialog,
   DialogContent,
-  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -200,7 +191,11 @@ export function IssuesPage() {
   function toggleCheck(id: string) {
     setCheckedIds((prev) => {
       const next = new Set(prev)
-      next.has(id) ? next.delete(id) : next.add(id)
+      if (next.has(id)) {
+        next.delete(id)
+      } else {
+        next.add(id)
+      }
       return next
     })
   }

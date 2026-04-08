@@ -4,7 +4,6 @@ import * as React from 'react'
 import { toast } from 'sonner'
 import {
   Download,
-  Info,
   RefreshCw,
   Share2,
   ChevronDown,
@@ -19,7 +18,6 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { LineChartCard } from '@/components/charts/lazy-charts'
-import { Sparkline } from '@/components/revenue/sparkline'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { downloadCsv } from '@/lib/csv'
 import {
@@ -206,7 +204,7 @@ export function RevenuePanelPage() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {revenueCatRecentTransactions.map((r, i) => (
+                {revenueCatRecentTransactions.map((r) => (
                   <TableRow key={r.id} className="hover:bg-gray-50/60 border-b border-gray-50 last:border-0 transition-colors">
                     <TableCell className="pl-6 py-4">
                       <div className="flex items-center gap-3">
@@ -226,7 +224,7 @@ export function RevenuePanelPage() {
                     <TableCell className="whitespace-nowrap text-sm text-gray-500 py-4">{r.expiresLabel}</TableCell>
                     <TableCell className="text-sm font-bold text-gray-900 tabular-nums py-4">{r.revenueDisplay}</TableCell>
                     <TableCell className="pr-6 py-4">
-                      <Badge variant="outline" className={`font-mono text-[10px] uppercase tracking-wider border font-bold px-2.5 py-0.5 rounded-full ${txnBadgeVariant(r.type)}`}>
+                      <Badge variant="secondary" className={`font-mono text-[10px] uppercase tracking-wider border font-bold px-2.5 py-0.5 rounded-full ${txnBadgeVariant(r.type)}`}>
                         {r.type}
                       </Badge>
                     </TableCell>

@@ -1,20 +1,16 @@
 'use client'
 
 import * as React from 'react'
-import { toast } from 'sonner'
-import { UserRound, Ban } from 'lucide-react'
-
 import { PageHeading } from '@/components/common/page-heading'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
-import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { usersRows, type UserRow } from '@/data/dummies'
 
 export function UserDetailsPage() {
   const [search, setSearch] = React.useState('')
-  const [rows, setRows] = React.useState<UserRow[]>(usersRows)
+  const [rows] = React.useState<UserRow[]>(usersRows)
   const [planFilter, setPlanFilter] = React.useState('All')
   const [ticketFilter, setTicketFilter] = React.useState('All')
   const [statusFilter, setStatusFilter] = React.useState('All')
@@ -48,14 +44,6 @@ export function UserDetailsPage() {
 
 
 
-  function suspendUser(userId: string) {
-    setRows((prev) => prev.map((u) => (u.id === userId ? { ...u, suspended: !u.suspended } : u)))
-  }
-
-  function assignRole(userId: string, newRoleId: string) {
-    setRows((prev) => prev.map((u) => (u.id === userId ? { ...u, roleId: newRoleId } : u)))
-    toast.success('Role updated successfully', { description: `User role changed to ${newRoleId}` })
-  }
 
   if (!mounted) return <div className="min-h-screen" suppressHydrationWarning />
 
