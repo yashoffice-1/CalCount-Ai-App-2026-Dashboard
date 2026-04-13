@@ -17,6 +17,7 @@ import {
   KeyRound,
   ClipboardList,
   Clock,
+  Bell,
 } from 'lucide-react'
 
 import { cn } from '@/lib/utils'
@@ -36,6 +37,7 @@ const commonItems: SidebarItem[] = [
   { label: 'Issues', to: '/admin/issues', icon: <AlertTriangle className="h-4 w-4" /> },
   { label: 'User Pattern', to: '/admin/user-pattern', icon: <Clock className="h-4 w-4" /> },
   { label: 'User Details', to: '/admin/user-details', icon: <Users className="h-4 w-4" /> },
+  { label: 'Notifications', to: '/admin/notifications', icon: <Bell className="h-4 w-4" /> },
 ]
 
 const superItems: SidebarItem[] = [
